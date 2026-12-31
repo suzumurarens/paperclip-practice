@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Every check, the same here and on GitHub.   ./check [api|text|web]
+set -euo pipefail
+cd "$(dirname "$0")"
+api()  { ( cd api; f=$(gofmt -l .); [ -z "$f" ] || { echo "gofmt: $f"; exit 1; }; go vet ./...; go test ./... ); }
+text() { ( cd text; cargo fmt --check; cargo clippy --locked --all-targets -- -D warnings; cargo test --locked ); }
+web()  { ( cd web; pnpm install --frozen-lockfile; pnpm run check; pnpm test ); }
+case "${1:-all}" in
+  api|text|web) "$1" ;;
+  all) api; text; web ;;
+  *) echo "usage: ./check [api|text|web]"; exit 2 ;;
+esac
+echo "check ${1:-all}: OK"
