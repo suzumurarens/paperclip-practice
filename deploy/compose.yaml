@@ -1,8 +1,8 @@
 services:
   api:
     build:
-      context: ../api
-      dockerfile: ../deploy/api.Dockerfile
+      context: ..
+      dockerfile: deploy/api.Dockerfile
     environment:
       ADDR: "0.0.0.0:8080"
     ports:

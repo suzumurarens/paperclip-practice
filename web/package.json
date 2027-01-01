@@ -6,6 +6,7 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "check": "tsc",
+    "build": "tsc -p tsconfig.build.json",
     "test": "node --test \"src/**/*.test.ts\""
   },
   "devDependencies": {

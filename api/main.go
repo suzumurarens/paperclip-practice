@@ -17,14 +17,25 @@ func newHandler() http.Handler {
 		writeJSON(w, map[string]string{"status": "ok"})
 	})
 	mux.HandleFunc("GET /count", func(w http.ResponseWriter, r *http.Request) {
-		text := r.URL.Query().Get("text")
-		writeJSON(w, map[string]int{
-			"chars": utf8.RuneCountInString(text),
-			"words": len(strings.Fields(text)),
-			"lines": countLines(text),
-		})
+		writeJSON(w, countText(r.URL.Query().Get("text")))
 	})
+	mux.HandleFunc("POST /analyze", analyze(os.Getenv("TOP_WORDS_BIN"), 5*time.Second))
+	registerWeb(mux, os.Getenv("WEB_DIR"))
 	return mux
+}
+
+type counts struct {
+	Chars int `json:"chars"`
+	Lines int `json:"lines"`
+	Words int `json:"words"`
+}
+
+func countText(text string) counts {
+	return counts{
+		Chars: utf8.RuneCountInString(text),
+		Lines: countLines(text),
+		Words: len(strings.Fields(text)),
+	}
 }
 
 func countLines(text string) int {
