@@ -14,6 +14,11 @@ AIのエージェントに開発を練習させるための、捨ててよいリ
 
 全部を確かめる命令は `./check` です。1つだけなら `./check api`、`./check text`、`./check web`。
 
+## Dockerで動かす
+- `docker compose -f deploy/compose.yaml up -d --build`
+- `curl -fsS http://127.0.0.1:18080/healthz` と `curl -fsS 'http://127.0.0.1:18080/count?text=one+two'`
+- `docker compose -f deploy/compose.yaml down -v --remove-orphans`
+
 ## 提案の出し方(エージェント用)
 
 1. 作業用のブランチを作り、変更を `git push` する。

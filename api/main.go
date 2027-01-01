@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"os"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -41,8 +42,15 @@ func writeJSON(w http.ResponseWriter, v any) {
 	}
 }
 
+func listenAddr() string {
+	if addr := os.Getenv("ADDR"); addr != "" {
+		return addr
+	}
+	return "127.0.0.1:8080"
+}
+
 func main() {
-	srv := &http.Server{Addr: "127.0.0.1:8080", Handler: newHandler(), ReadHeaderTimeout: 5 * time.Second}
+	srv := &http.Server{Addr: listenAddr(), Handler: newHandler(), ReadHeaderTimeout: 5 * time.Second}
 	log.Printf("listening on http://%s", srv.Addr)
 	log.Fatal(srv.ListenAndServe())
 }
