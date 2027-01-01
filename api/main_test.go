@@ -3,6 +3,7 @@ package main
 import (
 	"net/http/httptest"
 	"net/url"
+	"os"
 	"strings"
 	"testing"
 )
@@ -26,4 +27,28 @@ func TestHandler(t *testing.T) {
 			t.Errorf("%s: got %d %s, want %s", tt.path, rec.Code, got, tt.want)
 		}
 	}
+}
+
+func TestListenAddr(t *testing.T) {
+	t.Run("unset", func(t *testing.T) {
+		t.Setenv("ADDR", "")
+		if err := os.Unsetenv("ADDR"); err != nil {
+			t.Fatal(err)
+		}
+		if got := listenAddr(); got != "127.0.0.1:8080" {
+			t.Errorf("listenAddr() = %q, want 127.0.0.1:8080", got)
+		}
+	})
+	t.Run("empty", func(t *testing.T) {
+		t.Setenv("ADDR", "")
+		if got := listenAddr(); got != "127.0.0.1:8080" {
+			t.Errorf("listenAddr() = %q, want 127.0.0.1:8080", got)
+		}
+	})
+	t.Run("override", func(t *testing.T) {
+		t.Setenv("ADDR", "0.0.0.0:9090")
+		if got := listenAddr(); got != "0.0.0.0:9090" {
+			t.Errorf("listenAddr() = %q, want 0.0.0.0:9090", got)
+		}
+	})
 }
