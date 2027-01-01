@@ -9,4 +9,6 @@ test("message", () => {
   assert.throws(() => message(-1, 0), RangeError);
   assert.throws(() => message(0, -1), RangeError);
   assert.throws(() => message(3, 1.5), RangeError);
+  assert.throws(() => message(1, 0), RangeError);
+  assert.throws(() => message(3, 0), RangeError);
 });
