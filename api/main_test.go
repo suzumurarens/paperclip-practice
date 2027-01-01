@@ -2,6 +2,7 @@ package main
 
 import (
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 )
@@ -9,8 +10,10 @@ import (
 func TestHandler(t *testing.T) {
 	tests := []struct{ path, want string }{
 		{"/healthz", `{"status":"ok"}`},
-		{"/count?text=one+two++three", `{"words":3}`},
-		{"/count", `{"words":0}`},
+		{"/count?text=one+two++three", `{"chars":14,"words":3}`},
+		{"/count?text=" + url.QueryEscape("こんにちは"), `{"chars":5,"words":1}`},
+		{"/count?text=", `{"chars":0,"words":0}`},
+		{"/count", `{"chars":0,"words":0}`},
 	}
 	for _, tt := range tests {
 		rec := httptest.NewRecorder()
