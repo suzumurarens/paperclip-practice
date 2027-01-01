@@ -20,9 +20,18 @@ func newHandler() http.Handler {
 		writeJSON(w, map[string]int{
 			"chars": utf8.RuneCountInString(text),
 			"words": len(strings.Fields(text)),
+			"lines": countLines(text),
 		})
 	})
 	return mux
+}
+
+func countLines(text string) int {
+	lines := strings.Count(text, "\n")
+	if text != "" && !strings.HasSuffix(text, "\n") {
+		lines++
+	}
+	return lines
 }
 
 func writeJSON(w http.ResponseWriter, v any) {
