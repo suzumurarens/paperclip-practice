@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"strings"
 	"time"
+	"unicode/utf8"
 )
 
 func newHandler() http.Handler {
@@ -15,7 +16,11 @@ func newHandler() http.Handler {
 		writeJSON(w, map[string]string{"status": "ok"})
 	})
 	mux.HandleFunc("GET /count", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, map[string]int{"words": len(strings.Fields(r.URL.Query().Get("text")))})
+		text := r.URL.Query().Get("text")
+		writeJSON(w, map[string]int{
+			"chars": utf8.RuneCountInString(text),
+			"words": len(strings.Fields(text)),
+		})
 	})
 	return mux
 }
