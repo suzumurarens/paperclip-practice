@@ -19,7 +19,7 @@ func registerWeb(mux *http.ServeMux, dir string) {
 	for _, file := range files {
 		mux.HandleFunc("GET "+file.route, func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Content-Type", file.contentType)
-			w.Header().Set("Cache-Control", "no-cache")
+			w.Header().Set("Cache-Control", "no-store")
 			w.Header().Set("X-Content-Type-Options", "nosniff")
 			w.Header().Set("Content-Security-Policy", "default-src 'self'")
 			http.ServeFile(w, r, filepath.Join(dir, file.name))

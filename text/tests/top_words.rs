@@ -48,3 +48,10 @@ fn command_io() {
     assert!(empty.stdout.is_empty());
     assert!(!run(b"\xff").status.success());
 }
+
+#[test]
+fn command_limits_output_to_five_rows() {
+    let output = run(b"f e d c b a");
+    assert!(output.status.success());
+    assert_eq!(output.stdout, b"1\tf\n1\te\n1\td\n1\tc\n1\tb\n");
+}

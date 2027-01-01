@@ -41,7 +41,9 @@ function setup(fetchAnalysis: typeof fetch) {
     ...view,
     async submit() {
       assert.ok(submit);
-      await submit(new Event("submit") as SubmitEvent);
+      const event = new Event("submit", { cancelable: true }) as SubmitEvent;
+      await submit(event);
+      assert.equal(event.defaultPrevented, true);
     },
   };
 }
@@ -75,6 +77,23 @@ test("clears previous output while waiting and renders words as text", async () 
   assert.equal(view.result.textContent, "1語、8文字あります");
   assert.equal(view.table.hidden, false);
   assert.deepEqual(view.rows.children[0]?.children.map((cell) => cell.textContent), ["<b>x</b>", "1"]);
+});
+
+test("renders all five rows in response order", async () => {
+  const top = [
+    { word: "z", count: 3 },
+    { word: "y", count: 2 },
+    { word: "x", count: 2 },
+    { word: "w", count: 1 },
+    { word: "v", count: 1 },
+  ];
+  const view = setup(async () => Response.json({ words: 9, chars: 17, lines: 1, top }));
+  await view.submit();
+  assert.equal(view.table.hidden, false);
+  assert.deepEqual(
+    view.rows.children.map((row) => row.children.map((cell) => cell.textContent)),
+    [["z", "3"], ["y", "2"], ["x", "2"], ["w", "1"], ["v", "1"]],
+  );
 });
 
 test("hides the table for empty results", async () => {

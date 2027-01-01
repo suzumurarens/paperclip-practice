@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"io"
+	"log"
 	"net/http"
 	"os/exec"
 	"strconv"
@@ -45,6 +46,7 @@ func analyze(program string, timeout time.Duration) http.HandlerFunc {
 		defer cancel()
 		top, err := readTopWords(ctx, program, input)
 		if err != nil {
+			log.Printf("%v", err)
 			writeError(w, http.StatusInternalServerError, "文章を調べられませんでした")
 			return
 		}
