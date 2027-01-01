@@ -1,0 +1,13 @@
+*
+!api/
+!api/**
+!text/
+!text/**
+!web/
+!web/**
+**/node_modules
+**/dist
+**/target
+**/.env*
+**/*.pem
+**/*.key

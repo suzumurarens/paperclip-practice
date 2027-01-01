@@ -16,6 +16,8 @@ AIのエージェントに開発を練習させるための、捨ててよいリ
 
 ## Dockerで動かす
 - `docker compose -f deploy/compose.yaml up -d --build`
+- ブラウザで [文章を調べる画面](http://127.0.0.1:18080/) を開きます。
+- 画面は Go の `/analyze` に文章を送り、Go は Rust が集計した上位5語と、語・文字・行の数を返します。
 - `curl -fsS http://127.0.0.1:18080/healthz` と `curl -fsS 'http://127.0.0.1:18080/count?text=one+two'`
 - `docker compose -f deploy/compose.yaml down -v --remove-orphans`
 

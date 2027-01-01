@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文章を調べる</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <main>
+    <h1>文章を調べる</h1>
+    <form id="analysis-form">
+      <label for="text">文章</label>
+      <textarea id="text" rows="8"></textarea>
+      <button id="analyze" type="submit">調べる</button>
+    </form>
+    <p id="error" role="alert"></p>
+    <p id="result" role="status"></p>
+    <table id="top-words" hidden>
+      <caption>よく出る言葉</caption>
+      <thead><tr><th scope="col">言葉</th><th scope="col">回数</th></tr></thead>
+      <tbody id="word-rows"></tbody>
+    </table>
+  </main>
+</body>
+</html>

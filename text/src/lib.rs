@@ -10,6 +10,23 @@ pub fn count_lines(text: &str) -> usize {
     text.lines().count()
 }
 
+/// Returns the most frequent words, breaking ties by first appearance.
+pub fn top_words(text: &str, limit: usize) -> Vec<(String, usize)> {
+    let mut positions = std::collections::HashMap::new();
+    let mut counts: Vec<(String, usize)> = Vec::new();
+    for word in text.split_whitespace().map(str::to_lowercase) {
+        let position = positions.entry(word.clone()).or_insert_with(|| {
+            let position = counts.len();
+            counts.push((word, 0));
+            position
+        });
+        counts[*position].1 += 1;
+    }
+    counts.sort_by_key(|&(_, count)| std::cmp::Reverse(count));
+    counts.truncate(limit);
+    counts
+}
+
 #[cfg(test)]
 mod tests {
     use super::{count_lines, count_words};
